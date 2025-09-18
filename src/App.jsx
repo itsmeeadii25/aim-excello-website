@@ -1,29 +1,25 @@
 import React from 'react';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import About from './components/About';
-import MessageFromDirector from './components/MessageFromDirector';
-import AdmissionBanner from './components/AdmissionBanner';
-import WhyChooseUs from './components/WhyChooseUs';
-import CoursesOffered from './components/CoursesOffered';
-import Fees from './components/Fees';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Layout from './components/Layout';
+import HomePage from './pages/HomePage';
+import AboutPage from './pages/AboutPage';
+import MessageFromDirectorPage from './pages/MessageFromDirectorPage';
+import CoursesOfferedPage from './pages/CoursesOfferedPage';
+import WhyChooseUsPage from './pages/WhyChooseUsPage';
 
 function App() {
   return (
-    <div className="App">
-      <Navbar />
-      <Hero />
-      <About />
-      <MessageFromDirector />
-      <AdmissionBanner />
-      <WhyChooseUs />
-      <CoursesOffered />
-      <Fees />
-      <Contact />
-      <Footer />
-    </div>
+    <Router>
+      <Layout>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/message-from-director" element={<MessageFromDirectorPage />} />
+          <Route path="/courses" element={<CoursesOfferedPage />} />
+          <Route path="/why-choose-us" element={<WhyChooseUsPage />} />
+        </Routes>
+      </Layout>
+    </Router>
   );
 }
 

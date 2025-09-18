@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { Link, useLocation } from 'react-router-dom';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -15,38 +17,16 @@ const Navbar = () => {
   }, []);
 
   const navItems = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Message from Director', href: '#message-from-director' },
-    { name: 'Courses Offered', href: '#courses' },
-    { name: 'Why Choose Us', href: '#why-choose-us' },
-    { name: 'Fees', href: '#fees' },
-    { name: 'Contact Us', href: '#contact' },
+    { name: 'Home', href: '/' },
+    { name: 'About', href: '/about' },
+    { name: 'Message from Director', href: '/message-from-director' },
+    { name: 'Courses Offered', href: '/courses' },
+    { name: 'Why Choose Us', href: '/why-choose-us' },
   ];
 
-  const scrollToSection = (href) => {
-    // Close mobile menu first
+  const handleNavClick = () => {
+    // Close mobile menu when navigating
     setIsMobileMenuOpen(false);
-    
-    // Small delay to ensure menu closes before scrolling
-    setTimeout(() => {
-      const element = document.querySelector(href);
-      if (element) {
-        const navbarHeight = 64; // Height of the navbar (4rem = 64px)
-        const elementPosition = element.offsetTop - navbarHeight;
-        
-        window.scrollTo({
-          top: Math.max(0, elementPosition), // Ensure we don't scroll to negative position
-          behavior: 'smooth'
-        });
-      } else {
-        console.log(`Element not found for href: ${href}`);
-        // Fallback: try scrolling to the top if element not found
-        if (href === '#home') {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-      }
-    }, 100);
   };
 
   return (
@@ -63,9 +43,11 @@ const Navbar = () => {
             whileHover={{ scale: 1.05 }}
             className="navbar-logo"
           >
-            <div className="navbar-logo-icon">
-              <span className="navbar-logo-text">A</span>
-            </div>
+            <img 
+              src="/Aim Excello Updated Logo.png" 
+              alt="Aim Excello Academy Logo"
+              className="navbar-logo-image"
+            />
             <div className="navbar-logo-text-container">
               <h1 className="navbar-logo-title">Aim Excello</h1>
               <p className="navbar-logo-subtitle">Academy</p>
@@ -75,18 +57,22 @@ const Navbar = () => {
           {/* Desktop Navigation */}
           <div className="navbar-desktop">
             {navItems.map((item, index) => (
-              <motion.button
+              <motion.div
                 key={item.name}
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                onClick={() => scrollToSection(item.href)}
-                className="navbar-link"
               >
-                {item.name}
-              </motion.button>
+                <Link
+                  to={item.href}
+                  onClick={handleNavClick}
+                  className={`navbar-link ${location.pathname === item.href ? 'navbar-link-active' : ''}`}
+                >
+                  {item.name}
+                </Link>
+              </motion.div>
             ))}
           </div>
 
@@ -133,16 +119,20 @@ const Navbar = () => {
         >
           <div className="navbar-mobile-content">
             {navItems.map((item, index) => (
-              <motion.button
+              <motion.div
                 key={item.name}
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: index * 0.1 }}
-                onClick={() => scrollToSection(item.href)}
-                className="navbar-mobile-link"
               >
-                {item.name}
-              </motion.button>
+                <Link
+                  to={item.href}
+                  onClick={handleNavClick}
+                  className={`navbar-mobile-link ${location.pathname === item.href ? 'navbar-mobile-link-active' : ''}`}
+                >
+                  {item.name}
+                </Link>
+              </motion.div>
             ))}
           </div>
         </motion.div>
@@ -184,20 +174,11 @@ const Navbar = () => {
           gap: 0.75rem;
         }
 
-        .navbar-logo-icon {
+        .navbar-logo-image {
           width: 2.5rem;
           height: 2.5rem;
-          background: linear-gradient(135deg, var(--primary-500), var(--primary-700));
+          object-fit: contain;
           border-radius: 50%;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-
-        .navbar-logo-text {
-          color: white;
-          font-weight: bold;
-          font-size: 1.25rem;
         }
 
         .navbar-logo-title {
@@ -227,14 +208,19 @@ const Navbar = () => {
           color: var(--gray-700);
           font-weight: 500;
           transition: color 0.2s ease;
-          background: none;
-          border: none;
-          cursor: pointer;
+          text-decoration: none;
           font-size: 1rem;
+          display: block;
+          padding: 0.5rem 0;
         }
 
         .navbar-link:hover {
           color: var(--primary-600);
+        }
+
+        .navbar-link-active {
+          color: var(--primary-600);
+          font-weight: 600;
         }
 
         .navbar-mobile-button {
@@ -303,6 +289,7 @@ const Navbar = () => {
           transition: all 0.3s ease;
           font-weight: 500;
           font-size: 1rem;
+          text-decoration: none;
         }
 
         .navbar-mobile-link:hover {
@@ -311,6 +298,13 @@ const Navbar = () => {
           border-color: var(--primary-300);
           transform: translateX(4px);
           box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-mobile-link-active {
+          color: var(--primary-700);
+          background: rgba(255, 255, 255, 1);
+          border-color: var(--primary-300);
+          font-weight: 600;
         }
       `}</style>
     </motion.nav>

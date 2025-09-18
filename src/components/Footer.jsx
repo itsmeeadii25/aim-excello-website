@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 
 const Footer = () => {
   const socialLinks = [
@@ -24,19 +25,13 @@ const Footer = () => {
   ];
 
   const quickLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'Courses Offered', href: '#courses' },
-    { name: 'Why Choose Us', href: '#why-choose-us' },
-    { name: 'Fees', href: '#fees' },
-    { name: 'Contact Us', href: '#contact' }
+    { name: 'Home', href: '/' },
+    { name: 'About', href: '/about' },
+    { name: 'Message from Director', href: '/message-from-director' },
+    { name: 'Courses Offered', href: '/courses' },
+    { name: 'Why Choose Us', href: '/why-choose-us' }
   ];
 
-  const scrollToSection = (href) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <footer className="footer">
@@ -51,9 +46,11 @@ const Footer = () => {
             className="footer-logo"
           >
             <div className="footer-logo-container">
-              <div className="footer-logo-icon">
-                <span className="footer-logo-text">A</span>
-              </div>
+              <img 
+                src="/Aim Excello Updated Logo.png" 
+                alt="Aim Excello Academy Logo"
+                className="footer-logo-image"
+              />
               <div className="footer-logo-text-container">
                 <h3 className="footer-logo-title">Aim Excello</h3>
                 <p className="footer-logo-subtitle">Academy</p>
@@ -82,13 +79,14 @@ const Footer = () => {
             <ul className="footer-links-list">
               {quickLinks.map((link, index) => (
                 <li key={index} className="footer-links-item">
-                  <motion.button
-                    whileHover={{ x: 5 }}
-                    onClick={() => scrollToSection(link.href)}
-                    className="footer-links-link"
-                  >
-                    {link.name}
-                  </motion.button>
+                  <motion.div whileHover={{ x: 5 }}>
+                    <Link
+                      to={link.href}
+                      className="footer-links-link"
+                    >
+                      {link.name}
+                    </Link>
+                  </motion.div>
                 </li>
               ))}
             </ul>
@@ -258,20 +256,11 @@ const Footer = () => {
           gap: 0.75rem;
         }
 
-        .footer-logo-icon {
+        .footer-logo-image {
           width: 3rem;
           height: 3rem;
-          background: linear-gradient(135deg, var(--primary-500), var(--primary-700));
+          object-fit: contain;
           border-radius: 50%;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-
-        .footer-logo-text {
-          color: white;
-          font-weight: bold;
-          font-size: 1.25rem;
         }
 
         .footer-logo-title {
@@ -309,9 +298,7 @@ const Footer = () => {
         .footer-links-link {
           color: var(--gray-300);
           transition: color 0.2s ease;
-          background: none;
-          border: none;
-          cursor: pointer;
+          text-decoration: none;
           text-align: left;
           font-size: 1rem;
         }
